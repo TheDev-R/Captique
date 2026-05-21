@@ -1,0 +1,169 @@
+Refine, optimize, and polish Captique into a premium production-quality AI startup web app.
+
+IMPORTANT:
+- Preserve the existing React + TypeScript structure
+- Preserve the working Gemini API integration
+- Preserve the premium black cinematic luxury aesthetic
+- Preserve the centered logo + Captique branding layout
+- Do not break existing functionality
+
+PRIMARY GOAL:
+Make Captique feel like a polished modern AI product that people genuinely want to use repeatedly.
+
+====================
+AI QUALITY UPGRADES
+====================
+
+Significantly improve the Gemini prompt engineering and AI behavior.
+
+The generated captions should feel:
+- human-written
+- modern
+- aesthetic
+- cinematic
+- emotional
+- trendy
+- natural
+- social-media-native
+- premium
+- confident when needed
+
+Avoid:
+- robotic phrases
+- repetitive structures
+- cringe AI wording
+- generic motivational language
+- overly dramatic writing
+- excessive emoji usage
+
+The AI should:
+- analyze uploaded images deeply
+- understand mood, lighting, color palette, energy, aesthetic, setting, fashion, emotion, and vibe
+- adapt strongly to the selected mood/style
+- generate varied caption styles:
+  - short punchy captions
+  - cinematic captions
+  - emotional captions
+  - confident captions
+  - minimal captions
+- generate better and more relevant hashtags
+- make outputs feel realistic and viral-social-media-ready
+
+Improve response formatting and readability.
+
+====================
+ADD HIGH-DEMAND MOODS
+====================
+
+Upgrade the mood/style system and add these moods:
+
+- Aesthetic
+- Cinematic
+- Sport
+- Luxury
+- Chill
+- Emotional
+- Travel
+- Dark
+- Gym
+- Confident
+- Minimal
+- Vintage
+- Dreamy
+- Hype
+
+IMPORTANT:
+Each mood must meaningfully affect:
+- caption style
+- wording
+- tone
+- energy
+- hashtags
+
+The moods should feel genuinely different from each other.
+
+====================
+UI / UX POLISH
+====================
+
+Improve the entire user experience while preserving the current aesthetic direction.
+
+Improve:
+- spacing
+- typography hierarchy
+- hover animations
+- transitions
+- loading states
+- result card styling
+- button polish
+- image preview styling
+- mood selector styling
+- visual consistency
+- mobile responsiveness
+
+Make the app feel:
+- smooth
+- cinematic
+- premium
+- minimal
+- modern
+- startup-quality
+
+Add subtle premium animations only where appropriate.
+
+====================
+RESULTS SECTION
+====================
+
+Improve generated result cards.
+
+Requirements:
+- clearer separation between captions and hashtags
+- cleaner formatting
+- elegant spacing
+- better readability
+- premium card appearance
+- smooth transitions/animations
+- improved copy button interactions
+- copy feedback animations/messages
+
+====================
+MOBILE OPTIMIZATION
+====================
+
+Ensure the app looks polished on mobile devices.
+
+Optimize:
+- spacing
+- logo scaling
+- buttons
+- typography
+- result cards
+- upload sections
+- mood selectors
+
+The app should feel like a premium mobile-first product.
+
+====================
+PERFORMANCE
+====================
+
+Keep the app:
+- lightweight
+- responsive
+- beginner-friendly
+- cleanly structured
+
+Do not add unnecessary complexity.
+
+====================
+BRANDING
+====================
+
+Preserve:
+- Captique branding
+- centered logo
+- centered hero section
+- premium black luxury cinematic style
+
+The final result should feel like a real modern AI startup product comparable to premium AI tools and social media apps.
