@@ -9,6 +9,7 @@ import {
   Sparkles,
   Loader2,
 } from "lucide-react";
+import captiqueLogo from "@assets/captique-logo-removebg-preview_1779399601998.png";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // PASTE YOUR GEMINI API KEY HERE
@@ -239,12 +240,13 @@ HASHTAGS: [hashtag1 hashtag2 hashtag3 ... all hashtags space-separated]`;
       <div className="max-w-4xl mx-auto space-y-12">
         {/* ── Header ───────────────────────────────────────────────────── */}
         <header className="flex flex-col items-center justify-center pt-8 pb-4 text-center space-y-4">
-          <div className="inline-flex items-center justify-center p-3 bg-white/5 rounded-2xl border border-white/10 mb-2">
-            <Sparkles className="w-6 h-6 text-white/80" />
-          </div>
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-white to-white/60">
-            Captique
-          </h1>
+          {/* Logo image — transparent background version, sized elegantly */}
+          <img
+            src={captiqueLogo}
+            alt="Captique"
+            className="w-20 h-20 md:w-24 md:h-24 object-contain select-none"
+            draggable={false}
+          />
           <p className="text-white/40 text-lg max-w-md font-light">
             AI-powered caption generator for every moment
           </p>
