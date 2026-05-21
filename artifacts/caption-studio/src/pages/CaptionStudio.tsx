@@ -247,6 +247,9 @@ HASHTAGS: [hashtag1 hashtag2 hashtag3 ... all hashtags space-separated]`;
             className="w-20 h-20 md:w-24 md:h-24 object-contain select-none"
             draggable={false}
           />
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-white to-white/60">
+            Captique
+          </h1>
           <p className="text-white/40 text-lg max-w-md font-light">
             AI-powered caption generator for every moment
           </p>
