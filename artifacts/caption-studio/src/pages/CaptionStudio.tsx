@@ -1,17 +1,24 @@
 import { useState, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
-import { X, UploadCloud, Copy, CheckCircle2, Sparkles, Loader2 } from "lucide-react";
+import {
+  X,
+  UploadCloud,
+  Copy,
+  CheckCircle2,
+  Sparkles,
+  Loader2,
+} from "lucide-react";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // PASTE YOUR GEMINI API KEY HERE
 // Get one free at: https://aistudio.google.com/app/apikey
 // ─────────────────────────────────────────────────────────────────────────────
-const GEMINI_API_KEY = "YOUR_GEMINI_API_KEY_HERE";
+const GEMINI_API_KEY = "AIzaSyDcCUbn2XfANMUaETE3TQE01XVywhZAWpw";
 // ─────────────────────────────────────────────────────────────────────────────
 
 // The Gemini model endpoint we'll call
-const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`;
+const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent?key=${GEMINI_API_KEY}`;
 
 // Available mood/style options the user can choose from
 const MOODS = [
@@ -21,10 +28,10 @@ const MOODS = [
   "luxury",
   "sport",
   "funny",
-  "confident"
+  "confident",
 ] as const;
 
-type Mood = typeof MOODS[number];
+type Mood = (typeof MOODS)[number];
 
 // Each mood maps to a descriptive phrase that shapes the AI's output tone
 const MOOD_PROMPTS: Record<Mood, string> = {
@@ -34,7 +41,7 @@ const MOOD_PROMPTS: Record<Mood, string> = {
   luxury: "refined, aspirational, understated elegance",
   sport: "hype, competitive energy, team spirit, match-day intensity",
   funny: "witty, relatable, light-hearted humor",
-  confident: "bold, empowered, self-assured"
+  confident: "bold, empowered, self-assured",
 };
 
 // Converts a File object into a base64 string (required by Gemini's inlineData format)
@@ -65,14 +72,18 @@ export default function CaptionStudio() {
   // The hashtag block returned by Gemini
   const [hashtags, setHashtags] = useState<string>("");
   // Tracks which copy button was just clicked (for the checkmark animation)
-  const [copiedIndex, setCopiedIndex] = useState<number | "hashtags" | null>(null);
+  const [copiedIndex, setCopiedIndex] = useState<number | "hashtags" | null>(
+    null,
+  );
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
 
   // Accepts files from either the drag-drop handler or the file input
   const handleFiles = (files: FileList | File[]) => {
-    const validFiles = Array.from(files).filter((f) => f.type.startsWith("image/"));
+    const validFiles = Array.from(files).filter((f) =>
+      f.type.startsWith("image/"),
+    );
     if (validFiles.length === 0) return;
 
     setImages((prev) => [...prev, ...validFiles]);
@@ -106,8 +117,9 @@ export default function CaptionStudio() {
     if (!GEMINI_API_KEY || GEMINI_API_KEY === "YOUR_GEMINI_API_KEY_HERE") {
       toast({
         title: "API key not set",
-        description: "Open CaptionStudio.tsx and paste your Gemini API key into the GEMINI_API_KEY variable.",
-        variant: "destructive"
+        description:
+          "Open CaptionStudio.tsx and paste your Gemini API key into the GEMINI_API_KEY variable.",
+        variant: "destructive",
       });
       return;
     }
@@ -117,7 +129,7 @@ export default function CaptionStudio() {
       toast({
         title: "No images uploaded",
         description: "Upload at least one image before generating.",
-        variant: "destructive"
+        variant: "destructive",
       });
       return;
     }
@@ -134,10 +146,10 @@ export default function CaptionStudio() {
           return {
             inlineData: {
               mimeType: file.type, // e.g. "image/jpeg"
-              data: base64
-            }
+              data: base64,
+            },
           };
-        })
+        }),
       );
 
       // Build the prompt — universal (not platform-specific), mood-aware
@@ -161,43 +173,55 @@ HASHTAGS: [hashtag1 hashtag2 hashtag3 ... all hashtags space-separated]`;
             {
               parts: [
                 { text: prompt },
-                ...imageParts // All images sent together in one request
-              ]
-            }
+                ...imageParts, // All images sent together in one request
+              ],
+            },
           ],
           generationConfig: {
-            temperature: 0.8,       // Slightly creative but coherent
-            maxOutputTokens: 1024   // Enough room for 3 captions + hashtags
-          }
-        })
+            temperature: 0.8, // Slightly creative but coherent
+            maxOutputTokens: 1024, // Enough room for 3 captions + hashtags
+          },
+        }),
       });
 
       if (!response.ok) {
         const errData = await response.json().catch(() => ({}));
-        throw new Error(errData?.error?.message || `API error: ${response.statusText}`);
+        throw new Error(
+          errData?.error?.message || `API error: ${response.statusText}`,
+        );
       }
 
       const data = await response.json();
 
       // Extract the text from Gemini's nested response structure
-      const text: string | undefined = data.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (!text) throw new Error("Empty response from Gemini. Please try again.");
+      const text: string | undefined =
+        data.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!text)
+        throw new Error("Empty response from Gemini. Please try again.");
 
       // Parse the structured response using regex labels
-      const c1 = text.match(/CAPTION_1:\s*(.*?)(?=\nCAPTION_2:|$)/is)?.[1]?.trim() ?? "";
-      const c2 = text.match(/CAPTION_2:\s*(.*?)(?=\nCAPTION_3:|$)/is)?.[1]?.trim() ?? "";
-      const c3 = text.match(/CAPTION_3:\s*(.*?)(?=\nHASHTAGS:|$)/is)?.[1]?.trim() ?? "";
+      const c1 =
+        text.match(/CAPTION_1:\s*(.*?)(?=\nCAPTION_2:|$)/is)?.[1]?.trim() ?? "";
+      const c2 =
+        text.match(/CAPTION_2:\s*(.*?)(?=\nCAPTION_3:|$)/is)?.[1]?.trim() ?? "";
+      const c3 =
+        text.match(/CAPTION_3:\s*(.*?)(?=\nHASHTAGS:|$)/is)?.[1]?.trim() ?? "";
       const ht = text.match(/HASHTAGS:\s*(.*)/is)?.[1]?.trim() ?? "";
 
       const parsedCaptions = [c1, c2, c3].filter(Boolean);
-      if (parsedCaptions.length === 0) throw new Error("Could not parse captions from the response.");
+      if (parsedCaptions.length === 0)
+        throw new Error("Could not parse captions from the response.");
 
       setCaptions(parsedCaptions);
       if (ht) setHashtags(ht);
-
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : "Something went wrong.";
-      toast({ title: "Generation failed", description: message, variant: "destructive" });
+      const message =
+        err instanceof Error ? err.message : "Something went wrong.";
+      toast({
+        title: "Generation failed",
+        description: message,
+        variant: "destructive",
+      });
     } finally {
       setIsGenerating(false);
     }
@@ -214,7 +238,6 @@ HASHTAGS: [hashtag1 hashtag2 hashtag3 ... all hashtags space-separated]`;
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-white p-4 md:p-8 font-sans selection:bg-white/20">
       <div className="max-w-4xl mx-auto space-y-12">
-
         {/* ── Header ───────────────────────────────────────────────────── */}
         <header className="flex flex-col items-center justify-center pt-8 pb-4 text-center space-y-4">
           <div className="inline-flex items-center justify-center p-3 bg-white/5 rounded-2xl border border-white/10 mb-2">
@@ -230,13 +253,13 @@ HASHTAGS: [hashtag1 hashtag2 hashtag3 ... all hashtags space-separated]`;
 
         {/* ── Main Content Grid ─────────────────────────────────────────── */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-
           {/* Left Column: Inputs */}
           <div className="space-y-8">
-
             {/* Upload Section */}
             <section>
-              <h2 className="text-lg font-medium text-white/90 mb-4">Visuals</h2>
+              <h2 className="text-lg font-medium text-white/90 mb-4">
+                Visuals
+              </h2>
 
               {/* Drag-and-drop zone */}
               <div
@@ -247,8 +270,12 @@ HASHTAGS: [hashtag1 hashtag2 hashtag3 ... all hashtags space-separated]`;
                 data-testid="dropzone-images"
               >
                 <UploadCloud className="w-8 h-8 text-white/40 mb-4" />
-                <p className="text-sm font-medium text-white/80">Click or drag images here</p>
-                <p className="text-xs text-white/40 mt-2">Supports JPG, PNG, WEBP</p>
+                <p className="text-sm font-medium text-white/80">
+                  Click or drag images here
+                </p>
+                <p className="text-xs text-white/40 mt-2">
+                  Supports JPG, PNG, WEBP
+                </p>
                 {/* Hidden native file input */}
                 <input
                   type="file"
@@ -256,7 +283,9 @@ HASHTAGS: [hashtag1 hashtag2 hashtag3 ... all hashtags space-separated]`;
                   className="hidden"
                   multiple
                   accept="image/*"
-                  onChange={(e) => e.target.files && handleFiles(e.target.files)}
+                  onChange={(e) =>
+                    e.target.files && handleFiles(e.target.files)
+                  }
                 />
               </div>
 
@@ -268,7 +297,11 @@ HASHTAGS: [hashtag1 hashtag2 hashtag3 ... all hashtags space-separated]`;
                       key={i}
                       className="relative aspect-square rounded-xl overflow-hidden group border border-white/10"
                     >
-                      <img src={src} alt={`preview-${i}`} className="object-cover w-full h-full" />
+                      <img
+                        src={src}
+                        alt={`preview-${i}`}
+                        className="object-cover w-full h-full"
+                      />
                       {/* Remove button — only visible on hover */}
                       <button
                         onClick={() => removeImage(i)}
@@ -340,7 +373,10 @@ HASHTAGS: [hashtag1 hashtag2 hashtag3 ... all hashtags space-separated]`;
             {isGenerating && (
               <div className="space-y-4 animate-pulse">
                 {[1, 2, 3].map((i) => (
-                  <div key={i} className="glass-panel p-6 h-32 flex flex-col gap-3">
+                  <div
+                    key={i}
+                    className="glass-panel p-6 h-32 flex flex-col gap-3"
+                  >
                     <div className="h-4 bg-white/10 rounded w-3/4"></div>
                     <div className="h-4 bg-white/10 rounded w-full"></div>
                     <div className="h-4 bg-white/10 rounded w-5/6"></div>
@@ -352,7 +388,6 @@ HASHTAGS: [hashtag1 hashtag2 hashtag3 ... all hashtags space-separated]`;
             {/* Generated captions — fade in smoothly */}
             {captions.length > 0 && !isGenerating && (
               <div className="space-y-4 animate-in fade-in slide-in-from-bottom-4 duration-700">
-
                 {/* Caption cards */}
                 {captions.map((caption, i) => (
                   <div
@@ -372,9 +407,11 @@ HASHTAGS: [hashtag1 hashtag2 hashtag3 ... all hashtags space-separated]`;
                       onClick={() => copyToClipboard(caption, i)}
                       className="absolute top-4 right-4 p-2 rounded-lg bg-white/5 text-white/60 hover:text-white hover:bg-white/10 transition-colors"
                     >
-                      {copiedIndex === i
-                        ? <CheckCircle2 className="w-4 h-4 text-green-400" />
-                        : <Copy className="w-4 h-4" />}
+                      {copiedIndex === i ? (
+                        <CheckCircle2 className="w-4 h-4 text-green-400" />
+                      ) : (
+                        <Copy className="w-4 h-4" />
+                      )}
                     </button>
                   </div>
                 ))}
@@ -393,16 +430,17 @@ HASHTAGS: [hashtag1 hashtag2 hashtag3 ... all hashtags space-separated]`;
                       onClick={() => copyToClipboard(hashtags, "hashtags")}
                       className="absolute top-4 right-4 p-2 rounded-lg bg-white/5 text-white/60 hover:text-white hover:bg-white/10 transition-colors"
                     >
-                      {copiedIndex === "hashtags"
-                        ? <CheckCircle2 className="w-4 h-4 text-green-400" />
-                        : <Copy className="w-4 h-4" />}
+                      {copiedIndex === "hashtags" ? (
+                        <CheckCircle2 className="w-4 h-4 text-green-400" />
+                      ) : (
+                        <Copy className="w-4 h-4" />
+                      )}
                     </button>
                   </div>
                 )}
               </div>
             )}
           </div>
-
         </div>
       </div>
     </div>
