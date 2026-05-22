@@ -20,31 +20,74 @@ AI-powered caption generator for every moment. Upload images, pick a mood, and g
 - Google Gemini Vision API (`gemini-2.5-flash`)
 - pnpm workspaces (monorepo)
 
-## Getting Started
+## Getting Started (Local)
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/<your-username>/Captique.git
-   cd Captique
+   git clone https://github.com/TheDev-R/Captique.git
+   cd Captique/artifacts/caption-studio
    ```
 
 2. **Install dependencies**
    ```bash
-   pnpm install
+   npm install
    ```
 
 3. **Add your Gemini API key**
 
-   Open `artifacts/caption-studio/src/pages/CaptionStudio.tsx` and paste your key:
-   ```ts
-   const GEMINI_API_KEY = "YOUR_GEMINI_API_KEY_HERE";
+   Create a `.env` file inside `artifacts/caption-studio/`:
+   ```bash
+   cp .env.example .env
+   ```
+   Then open `.env` and replace the placeholder with your real key:
+   ```
+   VITE_GEMINI_API_KEY=AIza...your_key_here
    ```
    Get a free key at [https://aistudio.google.com/app/apikey](https://aistudio.google.com/app/apikey)
 
-4. **Run the app**
+4. **Run the dev server**
    ```bash
-   pnpm --filter @workspace/caption-studio run dev
+   npm run dev
    ```
+   Open [http://localhost:5173](http://localhost:5173)
+
+---
+
+## Deploy to Vercel (Recommended)
+
+Captique is a pure frontend app — no server required. Vercel is the ideal host.
+
+### One-click setup
+
+1. Push this repo to GitHub (already done at `github.com/TheDev-R/Captique`)
+2. Go to [vercel.com/new](https://vercel.com/new) and import the `Captique` repository
+3. In the **Configure Project** screen set:
+   - **Root Directory:** `artifacts/caption-studio`
+   - **Framework Preset:** Vite (auto-detected)
+   - **Build Command:** `npm run build`
+   - **Output Directory:** `dist`
+4. Under **Environment Variables** add:
+   ```
+   VITE_GEMINI_API_KEY = AIza...your_key_here
+   ```
+5. Click **Deploy** — live in ~60 seconds
+
+### Redeploy after changes
+
+Every push to `main` on GitHub will trigger an automatic redeploy on Vercel.
+
+---
+
+## Deploy to Render
+
+1. Go to [render.com](https://render.com) → **New Static Site**
+2. Connect your `TheDev-R/Captique` GitHub repo
+3. Set:
+   - **Root Directory:** `artifacts/caption-studio`
+   - **Build Command:** `npm install && npm run build`
+   - **Publish Directory:** `artifacts/caption-studio/dist`
+4. Add environment variable `VITE_GEMINI_API_KEY`
+5. Click **Create Static Site**
 
 ## Project Structure
 

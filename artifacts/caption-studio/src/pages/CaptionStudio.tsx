@@ -2,13 +2,17 @@ import { useState, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { X, UploadCloud, Copy, Check, Sparkles, Loader2, Hash } from "lucide-react";
-import captiqueLogo from "@assets/captique-logo-removebg-preview_1779399601998.png";
+import captiqueLogo from "@assets/captique-logo.png";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// PASTE YOUR GEMINI API KEY HERE
-// Get one free at: https://aistudio.google.com/app/apikey
+// API KEY CONFIGURATION
+// Production (Vercel/Render): set VITE_GEMINI_API_KEY in your environment variables
+// Local dev: add VITE_GEMINI_API_KEY=your_key to a .env file in this folder
+// Fallback: paste your key directly in the string below for quick testing only
+// Get a free key at: https://aistudio.google.com/app/apikey
 // ─────────────────────────────────────────────────────────────────────────────
-const GEMINI_API_KEY = "AIzaSyDcCUbn2XfANMUaETE3TQE01XVywhZAWpw";
+const GEMINI_API_KEY =
+  import.meta.env.VITE_GEMINI_API_KEY ?? "YOUR_GEMINI_API_KEY_HERE";
 // ─────────────────────────────────────────────────────────────────────────────
 
 const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`;
